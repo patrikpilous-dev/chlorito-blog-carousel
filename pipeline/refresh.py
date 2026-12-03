@@ -22,10 +22,24 @@ SHOP = CONFIG["shop_url"]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; chlorito-blog-carousel/1.0)"}
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return r.read().decode("utf-8", "replace")
+CHYBY_STAZENI = []
+
+
+def fetch(url, pokusy=3):
+    """Shoptet obcas odmitne runner GitHubu (3. 12. a 23. 11. 2026 vsechno
+    selhalo). Zkus to vickrat s pauzou a chybu zapis, at je videt v logu."""
+    import time
+    for i in range(pokusy):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            if i == pokusy - 1:
+                CHYBY_STAZENI.append(f"{url}: {e}")
+                print(f"CHYBA stazeni {url}: {e}", file=sys.stderr)
+                raise
+            time.sleep(5 * (i + 1))
 
 
 def slug_of(url):
@@ -166,13 +180,10 @@ def main():
 
     fallback = build_list(CONFIG["fallback_categories"], scores, potreba)
 
-    outdir = ROOT / "a"
-    outdir.mkdir(exist_ok=True)
-    for old in outdir.glob("*.json"):
-        old.unlink()
-
+    # Nejdriv vsechno spocitat v pameti, zapisovat az po kontrole.
+    # Kdyz stahovani selze, zustanou na webu vcerejsi data.
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    hotovo = 0
+    vystup = {}
     for article_path, spec in CONFIG["articles"].items():
         items = build_list(spec["categories"], scores, potreba)
         # dorovnani bestsellery, aby carousel nikdy neprorídl
@@ -191,10 +202,25 @@ def main():
         top = items[:n]
         bottom = items[n:potreba] if len(items) >= n + CONFIG["min_products"] else items[:n]
         slug = article_path.strip("/").split("/")[-1]
+        vystup[slug] = {"generated": generated, "top": top, "bottom": bottom}
+    hotovo = len(vystup)
+
+    # Pojistka: prazdna nebo vyrazne chudsi data nikdy neprepisuji ta funkcni.
+    celkem = len(CONFIG["articles"])
+    minimum = int(celkem * CONFIG.get("min_podil_clanku", 0.8))
+    if not fallback or hotovo < minimum:
+        print(f"STOP: {hotovo} z {celkem} clanku (minimum {minimum}), fallback "
+              f"{len(fallback)} produktu, chyb stazeni {len(CHYBY_STAZENI)}. "
+              f"Nic se nezapisuje, na webu zustavaji predchozi data.", file=sys.stderr)
+        sys.exit(1)
+
+    outdir = ROOT / "a"
+    outdir.mkdir(exist_ok=True)
+    for old in outdir.glob("*.json"):
+        old.unlink()
+    for slug, data in vystup.items():
         (outdir / f"{slug}.json").write_text(
-            json.dumps({"generated": generated, "top": top, "bottom": bottom},
-                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        hotovo += 1
+            json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     (outdir / "_default.json").write_text(
         json.dumps({"generated": generated, "top": fallback[:n],
