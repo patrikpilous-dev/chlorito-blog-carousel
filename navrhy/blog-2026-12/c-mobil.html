@@ -1423,7 +1423,8 @@ Můjprvníeshop.cz
         <div id="screen-reader-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
             
-    <div id="chl-lista"><a href="https://patrikpilous-dev.github.io/chlorito-blog-carousel/navrhy/blog-2026-12/c-mobil.html" class=on>C Průvodce</a><a href="https://www.chlorito.cz/blog/chlor-do-virivky/" target="_blank">Dnes</a></div><script>window.CHL_DALSI=[{"url": "/blog/jak-se-starat-o-virivku/", "titul": "Jak se starat o vířivku. Kompletní průvodce údržbou", "img": "https://www.chlorito.cz/user/articles/images/tablety-6v1-20g-01.jpg", "popis": "Údržba vířivky na 10 minut týdně: změřit, dávkovat, propláchnout filtr. Přehledná rutina, hodnoty vody a řešení nejčastě…"}, {"url": "/blog/jak-casto-menit-vodu-ve-virivce/", "titul": "Jak často měnit vodu ve vířivce a čím ji ošetřovat, aby zůstala čistá", "img": "https://www.chlorito.cz/user/articles/images/tablety_do_v____ivky.png", "popis": "Proč je vířivka náročnější než bazén, jak často měnit vodu, čím dezinfikovat a co dělat s kalnou vodou a pěnou. Praktick…"}];
+    <div id="chl-lista"><a href="https://patrikpilous-dev.github.io/chlorito-blog-carousel/navrhy/blog-2026-12/c-mobil.html" class=on>C</a><a href="https://patrikpilous-dev.github.io/chlorito-blog-carousel/navrhy/blog-2026-12/c1-mobil.html">C1</a><a href="https://patrikpilous-dev.github.io/chlorito-blog-carousel/navrhy/blog-2026-12/c2-mobil.html">C2</a><a href="https://patrikpilous-dev.github.io/chlorito-blog-carousel/navrhy/blog-2026-12/c3-mobil.html">C3</a><a href="https://www.chlorito.cz/blog/chlor-do-virivky/" target="_blank">Dnes</a></div><script>window.CHL_DALSI=[{"url": "/blog/jak-se-starat-o-virivku/", "titul": "Jak se starat o vířivku. Kompletní průvodce údržbou", "img": "https://www.chlorito.cz/user/articles/images/tablety-6v1-20g-01.jpg", "popis": "Údržba vířivky na 10 minut týdně: změřit, dávkovat, propláchnout filtr. Přehledná rutina, hodnoty vody a řešení nejčastě…"}, {"url": "/blog/jak-casto-menit-vodu-ve-virivce/", "titul": "Jak často měnit vodu ve vířivce a čím ji ošetřovat, aby zůstala čistá", "img": "https://www.chlorito.cz/user/articles/images/tablety_do_v____ivky.png", "popis": "Proč je vířivka náročnější než bazén, jak často měnit vodu, čím dezinfikovat a co dělat s kalnou vodou a pěnou. Praktick…"}];
+window.CHL_DELFIN='https://patrikpilous-dev.github.io/chlorito-blog-carousel/navrhy/blog-2026-12/delfin-sombrero.png';
 window.CHL_AUTOR={"jmeno": "Ing. Tomáš Fuka", "url": "/autori/tomas-fuka/", "foto": "https://patrikpilous-dev.github.io/chlorito-blog-carousel/navrhy/blog-2026-12/tomas-fuka.jpg", "bio": "Vystudovaný chemik a zakladatel několika společností v oblasti chemické výroby a bazénové chemie. V Chloritu vyvíjí a vyrábí bazénovou chemii v Běchovicích u Prahy."};
 /* Zahlavi clanku, autor, Ctete dal. Varianta v <html data-v>. Oddelovac svislitko. */
 (function(){
@@ -1459,6 +1460,16 @@ window.CHL_AUTOR={"jmeno": "Ing. Tomáš Fuka", "url": "/autori/tomas-fuka/", "f
   var inc=document.createElement('div');inc.className='chl-c-in';
   var df=document.createElement('img');df.className='chl-delfin';df.src='/user/documents/upload/b2b-delfin-kolecko-v4.jpg';df.alt='';
   inc.appendChild(df);inc.appendChild(kat);inc.appendChild(h1);if(p1)inc.appendChild(perex);inc.appendChild(meta);hd.appendChild(inc);
+  /* C1 az C3 (badge podle manualu): cely delfin, C2 par badge, C3 zacatek nadpisu ve stitku */
+  var cv=document.documentElement.getAttribute('data-cv');
+  if(cv){
+   df.src=window.CHL_DELFIN||'/user/documents/upload/delfin-sombrero.png';
+   if(cv==='2'){var par=document.createElement('div');par.className='chl-par';
+    par.innerHTML='<span class="chl-badge"><b>odborně ověřeno</b>chemikem Chlorita</span><span class="chl-badge">&amp; chemie<b>přímo od výrobce</b></span>';
+    if(matchMedia('(max-width:767px)').matches)meta.insertAdjacentElement('afterend',par);else inc.appendChild(par);}
+   if(cv==='3'){var ht=h1.textContent,ix=ht.indexOf(':');
+    if(ix>0&&ix<40){h1.textContent='';var st=document.createElement('span');st.className='chl-h1-st';st.textContent=ht.slice(0,ix);h1.appendChild(st);h1.appendChild(document.createTextNode(ht.slice(ix)));}}
+  }
  }
  /* konec clanku: autor a dva clanky, kam pokracovat */
  var konec=document.createElement('div');konec.className='chl-konec';
