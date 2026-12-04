@@ -480,6 +480,14 @@ html[data-cv="2"] .chl-c-in{min-height:330px}
  .chl-par .chl-badge{font-size:14px;padding:6px 10px 10px;flex:1}
  .chl-par .chl-badge+.chl-badge{margin:8px 0 0;padding:6px 10px 8px}
 }
+
+/* Predchozi a dalsi clanek: odkazy misto tlacitek, kazdy na jednu stranu sloupce, podtrzeni svetle modrou */
+html[data-cv] .news-item-detail .next-prev{max-width:740px;margin:28px auto 8px;display:flex;justify-content:space-between;gap:24px}
+html[data-cv] .news-item-detail .next-prev a.btn{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:4px 0;min-height:0;height:auto;color:#1A1937!important;font-size:16px;font-weight:600;text-transform:none;text-decoration:underline;text-decoration-color:#8CD2F4;text-decoration-thickness:3px;text-underline-offset:6px}
+html[data-cv] .news-item-detail .next-prev a.btn:hover{color:#005076!important;text-decoration-color:#005076}
+html[data-cv] .news-item-detail .next-prev a[data-testid=buttonPreviousArticle]::before{content:"\2190\00a0\00a0"}
+html[data-cv] .news-item-detail .next-prev a[data-testid=buttonNextArticle]{margin-left:auto}
+html[data-cv] .news-item-detail .next-prev a[data-testid=buttonNextArticle]::after{content:"\00a0\00a0\2192"}
 .siteCookies,[class^=siteCookies],#cookie-bar{display:none!important}
 #chl-lista{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;display:flex;gap:4px;background:#1A1937;padding:5px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.25);font:600 13px/1 Poppins,Arial,sans-serif;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
 #chl-lista a{color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap}

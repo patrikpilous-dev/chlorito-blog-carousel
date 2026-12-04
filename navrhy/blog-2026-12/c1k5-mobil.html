@@ -480,6 +480,14 @@ html[data-cv="2"] .chl-c-in{min-height:330px}
  .chl-par .chl-badge{font-size:14px;padding:6px 10px 10px;flex:1}
  .chl-par .chl-badge+.chl-badge{margin:8px 0 0;padding:6px 10px 8px}
 }
+
+/* Predchozi a dalsi clanek: odkazy misto tlacitek, kazdy na jednu stranu sloupce, podtrzeni svetle modrou */
+html[data-cv] .news-item-detail .next-prev{max-width:740px;margin:28px auto 8px;display:flex;justify-content:space-between;gap:24px}
+html[data-cv] .news-item-detail .next-prev a.btn{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:4px 0;min-height:0;height:auto;color:#1A1937!important;font-size:16px;font-weight:600;text-transform:none;text-decoration:underline;text-decoration-color:#8CD2F4;text-decoration-thickness:3px;text-underline-offset:6px}
+html[data-cv] .news-item-detail .next-prev a.btn:hover{color:#005076!important;text-decoration-color:#005076}
+html[data-cv] .news-item-detail .next-prev a[data-testid=buttonPreviousArticle]::before{content:"\2190\00a0\00a0"}
+html[data-cv] .news-item-detail .next-prev a[data-testid=buttonNextArticle]{margin-left:auto}
+html[data-cv] .news-item-detail .next-prev a[data-testid=buttonNextArticle]::after{content:"\00a0\00a0\2192"}
 /* Badge carouselu ve stylu znacky (manual kap. 6a): obdelnik bez zaobleni a stinu, sklon -3 st., dva radky.
    <html data-k="1|2|3">. K1 vse svetle modre, K2 tri barvy z manualu, K3 svetle modre s delfinem a produkty na svetle modre. */
 html[data-k] .ppcar-badge{background:#8CD2F4!important;color:#1A1937;border-radius:0;box-shadow:none;transform:rotate(-3deg);transform-origin:left top;top:12px;left:6px;padding:5px 11px 6px;font-size:11px;font-weight:400;line-height:1.2;text-align:center;z-index:1}
