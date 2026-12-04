@@ -204,6 +204,16 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
+/* Karty produktů v kategoriích, počítač (4. 12. 2026): řádek cena a dostupnost i po filtru, procento slevy do štítku Akce. */
+(function(){
+  if(!document.body||!document.body.classList.contains('desktop')||!document.body.classList.contains('type-category'))return;
+  if(!document.getElementById('chl-outfit')){var l=document.createElement('link');l.id='chl-outfit';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Outfit:wght@700&display=swap';document.head.appendChild(l)}
+  function oznac(){var P=document.querySelectorAll('#products .product');for(var i=0;i<P.length;i++){var p=P[i],bt=p.querySelector('.p-bottom');if(bt&&!p.querySelector('.p-price-row')){var pr=p.querySelector('.prices'),av=p.querySelector('.availability');if(pr&&av){var rw=document.createElement('div');rw.className='p-price-row';bt.insertBefore(rw,bt.firstChild);rw.appendChild(pr);rw.appendChild(av)}}var a=p.querySelector('.flag-action'),s=p.querySelector('.price-save');if(!a||!s)continue;var t=s.textContent.replace(/[()\s]/g,'').replace('\u2013','\u2212').replace('%','\u00a0%');if(a.getAttribute('data-sleva')!==t)a.setAttribute('data-sleva',t)}}
+  var c;function plan(){clearTimeout(c);c=setTimeout(oznac,50)}
+  oznac();document.addEventListener('ShoptetDOMPageContentLoaded',plan);
+  var k=document.getElementById('content')||document.body;new MutationObserver(plan).observe(k,{childList:true,subtree:true});
+})();
+
 /* ===== Blog: vzhled clanku C1 (4. 12. 2026). Zdroj projects/chlorito/blog-vzhled-2026-12/nasazeni/blog-c1.js.
    Jen detail clanku (body.type-post). Zahlavi v modrem pasu (rubrika badge, delfin, perex, autor, datum, cas cteni),
    Rada chemika u citaci chemika, siroke fotky 16:9, na konci autor a Ctete dal se 2 clanky.

@@ -78,9 +78,63 @@
   .type-category.in-a #products .product { width: 33.333% !important; flex: 0 0 33.333% !important; max-width: 33.333% !important; }
 }
 
+
+/* === Karty produktů v kategoriích, počítač (návrh A, schválil Patrik 4. 12. 2026). Jen body.desktop.type-category, jen #products. === */
+.desktop.type-category #products.products-block{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0!important}
+.desktop.type-category #products.products-block>.product{width:auto!important;max-width:none!important;flex:none!important;padding:0!important;margin:0!important;border:0!important;display:flex!important;min-width:0}
+@media (max-width:1199px){.desktop.type-category #products.products-block{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:768px){.desktop.type-category.in-a #products.products-block{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:768px) and (max-width:1099px){.desktop.type-category.in-a #products.products-block{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){.desktop.type-category #products.products-block{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.desktop.type-category #products .product>.p{width:100%;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column;position:relative;background:#fff;border:1px solid #DFE6EE!important;border-radius:8px!important;padding:14px!important;margin:0!important;box-shadow:none;text-align:center}
+.desktop.type-category #products .p>.image{display:block;position:relative;margin:0 0 10px!important;padding:0!important;text-align:center}
+.desktop.type-category #products .p>.image img{display:block;width:100%;height:auto;margin:0 auto}
+.desktop.type-category #products .p-in{display:flex!important;flex-direction:column;flex:1 1 auto;padding:0!important;margin:0!important}
+.desktop.type-category #products .p-in-in{padding:0!important;margin:0!important;min-height:0!important;height:auto!important}
+.desktop.type-category #products .p-in .name{display:block;height:auto!important;min-height:44px;max-height:none!important;font-size:15px!important;line-height:22px!important;font-weight:600;margin:0!important;padding:0!important;overflow:visible}
+.desktop.type-category #products .ratings-wrapper{display:none!important}
+.desktop.type-category #products .p-bottom{margin:auto 0 0!important;padding:8px 0 0!important}
+.desktop.type-category #products .p-price-row{display:flex!important;flex-direction:column!important;margin:0!important;padding:0!important}
+.desktop.type-category #products .p-price-row::before,.desktop.type-category #products .p-price-row::after,.desktop.type-category #products .prices::before,.desktop.type-category #products .prices::after{display:none!important;content:none!important}
+.desktop.type-category #products .prices{display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 8px;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+.desktop.type-category #products .price-final{font-size:20px!important;line-height:1.2!important;margin:0!important;padding:0!important;width:auto!important;flex:none}
+.desktop.type-category #products .price-final strong{font-weight:700}
+.desktop.type-category #products .price-standard{font-size:13px!important;line-height:1.2!important;margin:0!important;color:#DB2420;text-decoration:line-through}
+.desktop.type-category #products .price-standard strong{font-weight:500}
+.desktop.type-category #products .price-save{display:none!important}
+.desktop.type-category #products .availability{font-size:13px!important;line-height:1.3!important;margin:3px 0 0!important;padding:0!important;height:auto!important;min-height:0!important}
+.desktop.type-category #products .p-tools{margin:12px 0 0!important;padding:0!important}
+.desktop.type-category #products .p-tools form{display:flex!important;align-items:stretch;gap:8px;margin:0!important}
+.desktop.type-category #products .p-tools .quantity{flex:none;width:100px!important;height:44px!important;margin:0!important;padding:0 32px!important;border-radius:999px}
+.desktop.type-category #products .p-tools .quantity label{flex:1 1 auto;width:auto!important;height:100%!important}
+.desktop.type-category #products .p-tools .quantity .amount{width:100%!important;height:100%!important;font-size:15px!important;font-weight:500}
+.desktop.type-category #products .p-tools .quantity .increase,.desktop.type-category #products .p-tools .quantity .decrease{top:0!important;width:32px!important;height:100%!important}
+.desktop.type-category #products .p-tools .quantity .increase{right:2px!important;left:auto!important}
+.desktop.type-category #products .p-tools .quantity .decrease{left:2px!important;right:auto!important}
+.desktop.type-category #products .p-tools .btn-cart{flex:1 1 auto;min-width:0;width:auto!important;height:44px!important;margin:0!important;padding:0 12px!important;font-size:15px!important;font-weight:700!important;line-height:1!important;background:#24B24E!important;border-color:#24B24E!important;color:#fff!important;border-radius:999px!important;white-space:nowrap}
+.desktop.type-category #products .p-tools .btn-cart:hover{background:#1E9A43!important;border-color:#1E9A43!important}
+.desktop.type-category #products .p-tools>a.btn{width:100%!important;height:44px!important;border-radius:999px!important;display:flex!important;align-items:center;justify-content:center;margin:0!important}
+.desktop.type-category #products .flags-extra{position:absolute!important;top:6px!important;right:-4px!important;left:auto!important;bottom:auto!important;width:auto!important;height:auto!important;z-index:2;pointer-events:none}
+.desktop.type-category #products .flags-extra .flag-freeshipping{font-family:Outfit,Poppins,sans-serif!important;font-size:12px!important;font-weight:700!important;line-height:1!important;text-transform:none!important;height:auto!important;width:auto!important;max-width:none!important;margin:0!important;padding:6px 10px 7px!important;border-radius:0!important;white-space:nowrap;background:#7A4399!important;color:#fff!important;transform:rotate(3deg);transform-origin:right center}
+.desktop.type-category #products .flags-default{position:absolute!important;top:6px!important;left:-4px!important;right:auto!important;bottom:auto!important;width:auto!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:0;z-index:2;pointer-events:none}
+.desktop.type-category #products .flags-default .flag{font-family:Outfit,Poppins,sans-serif!important;font-size:12px!important;font-weight:700!important;line-height:1!important;letter-spacing:.01em;text-transform:none!important;height:auto!important;width:auto!important;max-width:none!important;margin:0!important;padding:6px 10px 7px!important;border-radius:0!important;white-space:nowrap;transform:rotate(-3deg);transform-origin:left center;background:#8CD2F4!important;color:#1A1937!important;order:9}
+.desktop.type-category #products .flags-default .flag-action{background:#DB2420!important;color:#fff!important;order:1}
+.desktop.type-category #products .flags-default .flag-action[data-sleva]::after{content:" " attr(data-sleva)}
+.desktop.type-category #products .flags-default .flag-tip{background:#F79836!important;color:#fff!important;order:2}
+.desktop.type-category #products .flags-default .flag-vyrobeno-v-eu{background:#263B96!important;color:#fff!important;order:3}
+.desktop.type-category #products .flags-default .flag-new{order:4}
+.desktop.type-category #products .flags-default:has(.flag-action):has(.flag-tip) .flag-vyrobeno-v-eu,
+.desktop.type-category #products .flags-default:has(.flag-action):has(.flag-tip) .flag-new,
+.desktop.type-category #products .flags-default:has(.flag-action):has(.flag-vyrobeno-v-eu) .flag-new,
+.desktop.type-category #products .flags-default:has(.flag-tip):has(.flag-vyrobeno-v-eu) .flag-new{display:none!important}
+.desktop.type-category #products .flags-default:has(.flag-action) .flag-tip,
+.desktop.type-category #products .flags-default:has(.flag-action) .flag-vyrobeno-v-eu,
+.desktop.type-category #products .flags-default:has(.flag-tip) .flag-vyrobeno-v-eu,
+.desktop.type-category #products .flags-default:has(.flag:not(.flag-new)) .flag-new{transform:rotate(1.5deg);margin:-1px 0 0 12px!important}
+
 /* ===== Blog: vzhled clanku C1 (4. 12. 2026). Zdroj projects/chlorito/blog-vzhled-2026-12/nasazeni/blog-c1.css.
-   Jen detail clanku (body.type-post). Pravidla zavisla na skriptu az po html.chl-c1 (skript v ux-b1-10.js),
-   bez skriptu zustane citelny clanek v uzkem sloupci. Navrat: v Zahlavi vratit ux-b1-8.css a ux-b1-9.js. ===== */
+   Jen detail clanku (body.type-post). Pravidla zavisla na skriptu az po html.chl-c1 (skript v ux-b1-l.js),
+   bez skriptu zustane citelny clanek v uzkem sloupci. Navrat: v Zahlavi vratit ux-b1-m.css a ux-b1-k.js. ===== */
 
 /* sloupec, pismo, carousel sirsi nez sloupec */
 .type-post .news-item-detail h1,.type-post .news-item-detail .text{max-width:740px;margin-left:auto;margin-right:auto;display:block}
