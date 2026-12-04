@@ -1468,7 +1468,7 @@ window.CHL_AUTOR={"jmeno": "Ing. Tomáš Fuka", "url": "/autori/tomas-fuka/", "f
     par.innerHTML='<span class="chl-badge"><b>odborně ověřeno</b>chemikem Chlorita</span><span class="chl-badge">&amp; chemie<b>přímo od výrobce</b></span>';
     if(matchMedia('(max-width:767px)').matches)meta.insertAdjacentElement('afterend',par);else inc.appendChild(par);}
    if(cv==='3'){var ht=h1.textContent,ix=ht.indexOf(':');
-    if(ix>0&&ix<40){h1.textContent='';var st=document.createElement('span');st.className='chl-h1-st';st.textContent=ht.slice(0,ix);h1.appendChild(st);h1.appendChild(document.createTextNode(ht.slice(ix)));}}
+    if(ix>0&&ix<40){h1.textContent='';var st=document.createElement('span');st.className='chl-h1-st';st.textContent=ht.slice(0,ix+1);h1.appendChild(st);h1.appendChild(document.createTextNode(ht.slice(ix+1)));}}
   }
  }
  /* konec clanku: autor a dva clanky, kam pokracovat */

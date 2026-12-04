@@ -439,7 +439,7 @@ html[data-cv] .news-item-detail article>header{padding-top:28px!important;margin
 .chl-badge{display:inline-block;background:#8CD2F4;color:#1A1937;font-weight:700;border-radius:0;box-shadow:none;transform:rotate(-3deg);line-height:1.25;text-decoration:none}
 
 /* rubrika jako badge misto pilulky */
-html[data-cv] .chl-kat{background:#8CD2F4;color:#1A1937;border-radius:0;font-size:14px;font-weight:700;letter-spacing:0;padding:6px 14px;transform:rotate(-3deg);margin:0 0 20px 2px}
+html[data-cv] .chl-kat{background:#8CD2F4;color:#1A1937;border-radius:0;font-size:14px;font-weight:700;letter-spacing:0;padding:6px 14px;transform:rotate(-3deg);margin:0 0 20px 2px;text-decoration:none!important}
 
 /* cely delfin bez kolecka (manual: vzdy cely, zadny orez) */
 html[data-cv] .chl-delfin{border-radius:0!important;box-shadow:none!important;object-fit:contain!important;width:auto!important;height:210px!important;top:-6px!important}
@@ -460,18 +460,19 @@ html[data-cv] .chl-dal-k{border-radius:0}
 
 /* C2: par badge u delfina */
 html[data-cv="2"] .chl-c-in{padding-right:250px}
-html[data-cv="2"] .chl-delfin{right:40px!important}
+html[data-cv="2"] .chl-delfin{right:30px!important}
 html[data-cv="2"] .chl-kat{background:none;transform:none;padding:0;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#005076;margin-bottom:12px}
-.chl-par{position:absolute;right:-30px;top:178px;width:260px;text-align:center}
-.chl-par .chl-badge{display:block;font-weight:300;color:#fff;font-size:17px;padding:8px 16px 16px}
+.chl-par{position:absolute;right:-20px;top:222px;width:250px;text-align:center}
+html[data-cv="2"] .chl-c-in{min-height:330px}
+.chl-par .chl-badge{display:block;font-weight:300;color:#fff;font-size:18px;padding:8px 16px 16px}
 .chl-par .chl-badge b{display:block;font-weight:700;color:#1A1937}
 .chl-par .chl-badge+.chl-badge{transform:rotate(1.5deg);margin:-9px 0 0 24px;padding:8px 18px 9px}
 
 /* C3: zacatek nadpisu (pred dvojteckou) ve stitku */
-.chl-h1-st{display:inline-block;background:#8CD2F4;padding:0 .22em .04em;margin:0 0 .1em -.1em;transform:rotate(-1.5deg)}
+.chl-h1-st{display:inline-block;background:#8CD2F4;padding:0 .2em .04em;margin:0 .12em .1em -.1em;transform:rotate(-1.5deg)}
 
 @media (max-width:767px){
- html[data-cv] .chl-c-in{padding-right:0}
+ html[data-cv] .chl-c-in{padding-right:0;min-height:0!important}
  html[data-cv] .chl-delfin{float:right;position:static!important;height:110px!important;margin:-4px -4px 6px 10px!important}
  html[data-cv] .news-item-detail article>header{padding-top:18px!important}
  html[data-cv="2"] .chl-delfin{right:auto!important}
@@ -1522,7 +1523,7 @@ window.CHL_AUTOR={"jmeno": "Ing. Tomáš Fuka", "url": "/autori/tomas-fuka/", "f
     par.innerHTML='<span class="chl-badge"><b>odborně ověřeno</b>chemikem Chlorita</span><span class="chl-badge">&amp; chemie<b>přímo od výrobce</b></span>';
     if(matchMedia('(max-width:767px)').matches)meta.insertAdjacentElement('afterend',par);else inc.appendChild(par);}
    if(cv==='3'){var ht=h1.textContent,ix=ht.indexOf(':');
-    if(ix>0&&ix<40){h1.textContent='';var st=document.createElement('span');st.className='chl-h1-st';st.textContent=ht.slice(0,ix);h1.appendChild(st);h1.appendChild(document.createTextNode(ht.slice(ix)));}}
+    if(ix>0&&ix<40){h1.textContent='';var st=document.createElement('span');st.className='chl-h1-st';st.textContent=ht.slice(0,ix+1);h1.appendChild(st);h1.appendChild(document.createTextNode(ht.slice(ix+1)));}}
   }
  }
  /* konec clanku: autor a dva clanky, kam pokracovat */
