@@ -44,16 +44,19 @@
   var fo=el('img','chl-foto');fo.src=A.foto;fo.alt=A.jmeno;fo.loading='lazy';
   var tx=el('div');tx.appendChild(el('small',null,'Autor článku'));tx.appendChild(el('b',null,A.jmeno));tx.appendChild(el('span',null,A.bio));
   au.appendChild(fo);au.appendChild(tx);konec.appendChild(au);t.parentNode.insertBefore(konec,t.nextSibling);
-  /* Ctete dal: prvni dva clanky odkazovane z textu, chybejici doplni nejnovejsi z /blog/. Nacita se az u konce clanku. */
+  /* Ctete dal: mapa souvisejicich clanku na GitHub Pages (souvisejici/<slug>.json, generator nasazeni/souvisejici.py: odkazy z textu, pak nejpodobnejsi obsah).
+     Novy clanek mimo mapu: odkazy z textu, chybejici doplni nejnovejsi z /blog/. Nacita se az u konce clanku. */
   var here=location.pathname,seen={};seen[here]=1;
   function blogUrls(root){return [].slice.call(root.querySelectorAll('a[href*="/blog/"]')).map(function(a){return (a.getAttribute('href')||'').replace(/^https?:\/\/(www\.)?chlorito\.cz/,'').split(/[?#]/)[0]}).filter(function(u){if(seen[u]||!/^\/blog\/[^/]+\/$/.test(u))return false;return seen[u]=1;});}
   function html(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){return new DOMParser().parseFromString(h,'text/html')});}
   function karta(u){return html(u).then(function(x){var g=function(p){var m=x.querySelector('meta[property="og:'+p+'"]');return m?m.content:''};
    var h=x.querySelector('.news-item-detail h1')||x.querySelector('h1');var po=g('description');
    return {url:u,titul:(h&&h.textContent.trim())||g('title'),img:g('image'),popis:po.length>120?po.slice(0,120)+'…':po};});}
-  function dal(){var urls=blogUrls(t).slice(0,2);
-   var pln=urls.length<2?html('/blog/').then(function(x){return urls.concat(blogUrls(x.querySelector('#content')||x.body)).slice(0,2)}):Promise.resolve(urls);
-   pln.then(function(us){return Promise.all(us.map(karta))}).then(function(list){if(list.length<2)return;
+  function dal(){var slug=here.replace(/^\/blog\/|\/$/g,'');
+   var pln=fetch('https://patrikpilous-dev.github.io/chlorito-blog-carousel/souvisejici/'+encodeURIComponent(slug)+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){
+    var urls=blogUrls(t).slice(0,2);
+    return (urls.length<2?html('/blog/').then(function(x){return urls.concat(blogUrls(x.querySelector('#content')||x.body)).slice(0,2)}):Promise.resolve(urls)).then(function(us){return Promise.all(us.map(karta))});});
+   pln.then(function(list){if(!list||list.length<2)return;list=list.slice(0,2);
     var w=el('div','chl-dal');w.appendChild(el('h2','chl-dal-h','Čtěte dál'));var g=el('div','chl-dal-g');
     list.forEach(function(a){var k=el('a','chl-dal-k');k.href=a.url;var im=el('span','chl-dal-img');if(a.img)im.style.backgroundImage='url("'+a.img.replace(/"/g,'')+'")';
      k.appendChild(im);k.appendChild(el('b',null,a.titul));k.appendChild(el('span',null,a.popis));
