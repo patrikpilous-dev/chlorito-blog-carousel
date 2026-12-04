@@ -442,8 +442,8 @@ html[data-cv] .news-item-detail article>header{padding-top:28px!important;margin
 html[data-cv] .chl-kat{background:#8CD2F4;color:#1A1937;border-radius:0;font-size:14px;font-weight:700;letter-spacing:0;padding:6px 14px;transform:rotate(-3deg);margin:0 0 20px 2px;text-decoration:none!important}
 
 /* cely delfin bez kolecka (manual: vzdy cely, zadny orez) */
-html[data-cv] .chl-delfin{border-radius:0!important;box-shadow:none!important;object-fit:contain!important;width:auto!important;height:210px!important;top:-6px!important}
-html[data-cv] .chl-c-in{padding-right:190px}
+html[data-cv]:not([data-cv="1"]) .chl-delfin{border-radius:0!important;box-shadow:none!important;object-fit:contain!important;width:auto!important;height:210px!important;top:-6px!important}
+html[data-cv]:not([data-cv="1"]) .chl-c-in{padding-right:190px}
 
 /* meta bez pilulky */
 html[data-cv] .chl-meta{background:none;padding:0;border-radius:0}
@@ -473,7 +473,7 @@ html[data-cv="2"] .chl-c-in{min-height:330px}
 
 @media (max-width:767px){
  html[data-cv] .chl-c-in{padding-right:0;min-height:0!important}
- html[data-cv] .chl-delfin{float:right;position:static!important;height:110px!important;margin:-4px -4px 6px 10px!important}
+ html[data-cv]:not([data-cv="1"]) .chl-delfin{float:right;position:static!important;height:110px!important;margin:-4px -4px 6px 10px!important}
  html[data-cv] .news-item-detail article>header{padding-top:18px!important}
  html[data-cv="2"] .chl-delfin{right:auto!important}
  .chl-par{position:static;width:auto;display:flex;gap:6px;margin:18px 0 4px;align-items:flex-start}
@@ -1518,7 +1518,7 @@ window.CHL_AUTOR={"jmeno": "Ing. Tomáš Fuka", "url": "/autori/tomas-fuka/", "f
   /* C1 az C3 (badge podle manualu): cely delfin, C2 par badge, C3 zacatek nadpisu ve stitku */
   var cv=document.documentElement.getAttribute('data-cv');
   if(cv){
-   df.src=window.CHL_DELFIN||'/user/documents/upload/delfin-sombrero.png';
+   if(cv!=='1')df.src=window.CHL_DELFIN||'/user/documents/upload/delfin-sombrero.png';
    if(cv==='2'){var par=document.createElement('div');par.className='chl-par';
     par.innerHTML='<span class="chl-badge"><b>odborně ověřeno</b>chemikem Chlorita</span><span class="chl-badge">&amp; chemie<b>přímo od výrobce</b></span>';
     if(matchMedia('(max-width:767px)').matches)meta.insertAdjacentElement('afterend',par);else inc.appendChild(par);}

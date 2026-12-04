@@ -1463,7 +1463,7 @@ window.CHL_AUTOR={"jmeno": "Ing. Tomáš Fuka", "url": "/autori/tomas-fuka/", "f
   /* C1 az C3 (badge podle manualu): cely delfin, C2 par badge, C3 zacatek nadpisu ve stitku */
   var cv=document.documentElement.getAttribute('data-cv');
   if(cv){
-   df.src=window.CHL_DELFIN||'/user/documents/upload/delfin-sombrero.png';
+   if(cv!=='1')df.src=window.CHL_DELFIN||'/user/documents/upload/delfin-sombrero.png';
    if(cv==='2'){var par=document.createElement('div');par.className='chl-par';
     par.innerHTML='<span class="chl-badge"><b>odborně ověřeno</b>chemikem Chlorita</span><span class="chl-badge">&amp; chemie<b>přímo od výrobce</b></span>';
     if(matchMedia('(max-width:767px)').matches)meta.insertAdjacentElement('afterend',par);else inc.appendChild(par);}
