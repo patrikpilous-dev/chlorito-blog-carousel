@@ -9,7 +9,7 @@
 .type-post .news-item-detail .text p{margin:0 0 1.15em}
 .type-post .news-item-detail .text .ppcar{width:min(1138px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%)}
 
-/* fotky: nikdy pres celou obrazovku; siroke fotky (skript da .chl-foto169) 16:9 pres sloupec, ostatni (produkty, schemata) cele */
+/* fotky: nikdy pres celou obrazovku; fotky jpg od 1000 px (skript da .chl-foto169) 16:9 pres sloupec, ostatni (produkty, schemata) cele */
 .type-post .news-item-detail .text img:not(.ppcar img){display:block;max-width:100%;width:auto;height:auto;max-height:480px;object-fit:contain;margin:8px auto}
 .type-post .news-item-detail .text img.chl-foto169{width:100%;max-height:none;aspect-ratio:16/9;object-fit:cover;border-radius:18px;box-shadow:0 6px 24px rgba(26,25,55,.08)}
 

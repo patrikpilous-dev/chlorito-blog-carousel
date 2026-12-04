@@ -35,9 +35,9 @@
   document.documentElement.classList.add('chl-c1');
   /* Rada chemika jen u citaci (zacinaji uvozovkami), ne u nabidkovych boxu */
   [].forEach.call(t.querySelectorAll('blockquote'),function(q){if(/^\s*[„"“]/.test(q.textContent))q.classList.add('chl-rada');});
-  /* siroke fotky 16:9 pres sloupec, produkty a schemata cele */
+  /* fotky (jpg od 1000 px) 16:9 pres sloupec jako v modelu, mensi obrazky, produkty a schemata (png) cele do 480 px */
   [].forEach.call(t.querySelectorAll('img'),function(im){if(im.closest('.ppcar'))return;
-   function k(){var w=im.naturalWidth,h=im.naturalHeight;if(w>=600&&h&&w/h>=1.25&&w/h<=2.4)im.classList.add('chl-foto169');}
+   function k(){var w=im.naturalWidth,h=im.naturalHeight,s=(im.currentSrc||im.src||'').split('?')[0];if(w>=1000&&h&&!/\.(png|gif|svg|webp)$/i.test(s))im.classList.add('chl-foto169');}
    im.addEventListener('load',k);if(im.complete)k();});
   /* konec: autor */
   var konec=el('div','chl-konec');var au=el('div','chl-autor');au.id='chl-autor';
