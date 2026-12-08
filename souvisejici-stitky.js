@@ -30,9 +30,8 @@
     ".chl-sb.chl-sb-df{padding-right:34px}" +
     ".chl-sb img.chl-sb-dfi{position:absolute;right:-12px;bottom:-12px;width:auto!important;height:44px!important;" +
     "max-width:none!important;background:none;margin:0!important}" +
-    ".chl-sb-ma .flags-default{top:58px!important}" +
     "@media(max-width:767px){.chl-sb{font-size:10px;padding:4px 8px 5px}.chl-sb b{font-size:12px}" +
-    ".chl-sb img.chl-sb-dfi{height:40px!important}.chl-sb-ma .flags-default{top:52px!important}}";
+    ".chl-sb img.chl-sb-dfi{height:40px!important}}";
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
@@ -73,8 +72,12 @@
       if (i < 0 || i > 1) return;
       var a = p.querySelector("a.image") || p;
       if (a.querySelector(".chl-sb")) return;
-      a.appendChild(stitek(i));
+      var el = stitek(i);
+      a.appendChild(el);
       p.classList.add("chl-sb-ma");
+      /* štítky Shoptetu (Tip, Vyrobeno v EU) pod náš štítek, šablona má vlastní !important */
+      var fl = a.querySelector(".flags-default");
+      if (fl) fl.style.setProperty("top", (el.offsetHeight + 18) + "px", "important");
       p.setAttribute("data-chl-sb", String(i + 1));
     });
   }
