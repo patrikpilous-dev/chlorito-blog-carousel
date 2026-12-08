@@ -3,7 +3,7 @@
  * stejné štítky jako blogový carousel (varianta K4, grafický manuál kap. 6a).
  * Pořadí Souvisejících určuje generátor crosssell-upsell/bloky_generator.py (Shoptet API).
  * Štítek 2 jen u produktu ze seznamu data/nejprodavanejsi-30d.json (50 nejprodávanějších za 30 dní,
- * aspoň 5 objednávek), jinak se nevykreslí, ať tvrzení platí.
+ * aspoň 5 objednávek), jinak se nevykreslí, ať tvrzení platí. Seznam starší než 10 dní se nebere.
  * Měření GA4: souvisejici_klik a souvisejici_do_kosiku s pozicí a štítkem (item_list_id souvisejici_detail).
  * Načítá se z Zápatí HTML kódů Shoptetu se SRI otiskem. Po každé změně vyměnit otisk.
  */
@@ -130,6 +130,8 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (!d || !d.nejprodavanejsi) return;
+          /* data starší než 10 dní (týdenní úloha na NUC neběží) = štítek 2 se nevykreslí, tvrzení by neplatilo */
+          if (!d.aktualizovano || Date.now() - Date.parse(d.aktualizovano) > 10 * 864e5) return;
           top30 = d.nejprodavanejsi;
           try { sessionStorage.setItem("chlSbTop30", JSON.stringify({ t: Date.now(), d: top30 })); } catch (e) {}
           vykresli();
