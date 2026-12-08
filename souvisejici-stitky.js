@@ -31,7 +31,10 @@
     ".chl-sb img.chl-sb-dfi{position:absolute;right:-12px;bottom:-12px;width:auto!important;height:44px!important;" +
     "max-width:none!important;background:none;margin:0!important}" +
     "@media(max-width:767px){.chl-sb{font-size:10px;padding:4px 8px 5px}.chl-sb b{font-size:12px}" +
-    ".chl-sb img.chl-sb-dfi{height:40px!important}}";
+    ".chl-sb img.chl-sb-dfi{height:40px!important}}" +
+    /* mobilní karty (ux-b1 CSS) dávají obrázkům v kartě height:auto a max-height 128 px silnějším selektorem */
+    "body #content .p .image .chl-sb img.chl-sb-dfi{height:44px!important;max-height:none!important;width:auto!important}" +
+    "@media(max-width:767px){body #content .p .image .chl-sb img.chl-sb-dfi{height:40px!important}}";
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
